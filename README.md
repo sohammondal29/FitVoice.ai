@@ -1,93 +1,161 @@
-<h1 align="center">💪 AI Fitness Assistant 🤖</h1>
+# FitVoice AI 🏋️‍♂️🤖
 
-![Demo App](/public/screenshot-for-readme.png)
+FitVoice AI is an AI-powered fitness assistant that generates personalized workout plans and nutrition recommendations through natural voice interactions. Users can communicate with an AI fitness coach and receive customized guidance tailored to their fitness goals, experience level, and dietary preferences.
 
-## Highlights:
+## 🚀 Features
 
-- 🚀 Tech stack: Next.js, React, Tailwind & Shadcn UI
-- 🎙️ Voice AI Assistant (Vapi)
-- 🧠 LLM Integration (Gemini AI)
-- 🏋️ Personalized Workout Plans
-- 🥗 Custom Diet Programs
-- 🔒 Authentication & Authorization (Clerk)
-- 💾 Database (Convex)
-- 🎬 Real-time Program Generation
-- 💻 Layouts
-- 🎭 Client & Server Components
+* 🎙️ Voice-based fitness consultation
+* 🤖 AI-generated workout plans
+* 🥗 Personalized nutrition recommendations
+* 🔐 Secure authentication with Clerk
+* ☁️ Real-time backend powered by Convex
+* 🧠 Google Gemini AI integration
+* 📱 Fully responsive modern UI
+* ⚡ Fast and scalable Next.js application
 
-## Features
+## 🛠️ Tech Stack
 
-- **Smart AI Assistant**: Engage in conversation with an AI that asks about your fitness goals, physical condition, and preferences
-- **Personalized Workout Plans**: Get custom exercise routines based on your fitness level, injuries, and goals
-- **Diet Recommendations**: Receive personalized meal plans accounting for your allergies and dietary preferences
-- **User Authentication**: Sign in with GitHub, Google, or email/password
-- **Program Management**: Create and view multiple fitness programs with only the latest one active
-- **Responsive Design**: Beautiful UI that works across all devices
+### Frontend
 
-## Setup .env file
+* Next.js 15
+* React 19
+* TypeScript
+* Tailwind CSS
+* shadcn/ui
+* Lucide React
 
-```js
-# Clerk Authentication
-NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY=
-CLERK_SECRET_KEY=
+### Backend
 
-# Clerk Redirect URLs
-NEXT_PUBLIC_CLERK_SIGN_IN_URL=/sign-in
-NEXT_PUBLIC_CLERK_SIGN_UP_URL=/sign-up
+* Convex
+* Clerk Authentication
+* Vapi Voice AI
 
-# Vapi Voice AI
-NEXT_PUBLIC_VAPI_WORKFLOW_ID=
-NEXT_PUBLIC_VAPI_API_KEY=
+### AI
 
-# Convex Database
-CONVEX_DEPLOYMENT=
-NEXT_PUBLIC_CONVEX_URL=
+* Google Gemini 2.0 Flash
+
+## 📂 Project Structure
+
+```bash
+src/
+├── app/
+│   ├── page.tsx
+│   ├── generate-program/
+│   ├── profile/
+│   ├── sign-in/
+│   └── sign-up/
+│
+├── components/
+│   ├── Navbar.tsx
+│   ├── Footer.tsx
+│   ├── ProfileHeader.tsx
+│   ├── TerminalOverlay.tsx
+│   └── ...
+│
+├── constants/
+│
+convex/
+├── schema.ts
+├── plans.ts
+├── users.ts
+├── http.ts
+└── auth.config.ts
 ```
 
-## Getting Started
+## ⚙️ Installation
 
-1. Clone the repository
-2. Install dependencies:
+### Clone Repository
 
-```shell
+```bash
+git clone https://github.com/your-username/fitvoice-ai.git
+cd fitvoice-ai
+```
+
+### Install Dependencies
+
+```bash
 npm install
 ```
 
-3. Set up your environment variables as shown above
-4. Run the development server:
+### Configure Environment Variables
 
-```shell
+Create a `.env.local` file:
+
+```env
+NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY=
+CLERK_SECRET_KEY=
+
+NEXT_PUBLIC_CONVEX_URL=
+
+GEMINI_API_KEY=
+
+CLERK_WEBHOOK_SECRET=
+
+NEXT_PUBLIC_VAPI_WEB_TOKEN=
+NEXT_PUBLIC_VAPI_WORKFLOW_ID=
+```
+
+### Run Development Server
+
+```bash
 npm run dev
 ```
 
-5. Open [http://localhost:3000](http://localhost:3000) in your browser
+Visit:
 
-## Deployment
-
-This application can be easily deployed to Vercel:
-
-```shell
-npm run build
-npm run start
+```txt
+http://localhost:3000
 ```
 
-Or connect your GitHub repository to Vercel for automatic deployments.
+## 🔄 How It Works
 
-## Technologies Used
+1. User signs in using Clerk.
+2. User starts a voice conversation with the AI coach.
+3. Vapi collects fitness information.
+4. Convex HTTP Action receives user data.
+5. Gemini generates:
 
-- **Next.js**: React framework for building the frontend and API routes
-- **Tailwind CSS & Shadcn UI**: For styling and UI components
-- **Clerk**: Authentication and user management
-- **Vapi**: Voice agent platform for conversational AI
-- **Convex**: Real-time database
-- **Gemini AI**: Large Language Model for generating personalized fitness programs
+   * Personalized workout plan
+   * Personalized nutrition plan
+6. Plans are stored in Convex.
+7. Users can view their plans from the Profile page.
 
-## Learn More
+## 📸 Screenshots
 
-To learn more about the technologies used in this project:
+Add screenshots of:
 
-- [Next.js Documentation](https://nextjs.org/docs)
-- [Clerk Documentation](https://clerk.com/docs)
-- [Vapi Documentation](https://docs.vapi.ai)
-- [Convex Documentation](https://docs.convex.dev)
-- [Gemini AI Documentation](https://ai.google.dev/gemini-api)
+* Landing Page
+* Voice Assistant Interface
+* Generated Workout Plan
+* Diet Plan Dashboard
+
+## 🔒 Security
+
+* Clerk Authentication
+* Protected Routes
+* Secure Convex Backend
+* Environment Variable Protection
+
+## 🎯 Future Improvements
+
+* Progress Tracking
+* BMI & Body Fat Analysis
+* Exercise Demonstration Videos
+* AI Chat Assistant
+* Fitness Analytics Dashboard
+* Workout History
+* Mobile App Version
+
+## 👨‍💻 Author
+
+**Soham Mondal**
+
+📧 Email: [sohammondal29@gmail.com](mailto:sohammondal29@gmail.com)
+
+## 📄 License
+
+This project is licensed under the MIT License.
+
+---
+
+Built with ❤️ using Next.js, Convex, Clerk, Vapi, and Gemini AI.
